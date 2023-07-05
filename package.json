@@ -1,15 +1,20 @@
 {
   "name": "dynamo-table-extensions",
-  "version": "0.1.1",
+  "version": "1.2.0",
   "description": "Adds higher-level methods to dynamo-table",
   "main": "index.js",
   "scripts": {
     "test": "mocha -t 100s",
-    "coverage": "istanbul cover ./node_modules/.bin/_mocha -- -t 10s"
+    "coverage": "istanbul cover ./node_modules/.bin/_mocha -- -t 10s",
+    "postversion": "git push -u origin $(git rev-parse --abbrev-ref HEAD) --follow-tags && npm publish && echo '…released.'",
+    "preversion": "echo 'Releasing…' && npm ci",
+    "release:major": "npm version major -m 'build: release major version %s'",
+    "release:minor": "npm version minor -m 'build: release minor version %s'",
+    "release:patch": "npm version patch -m 'build: release patch version %s'"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/xarvh/dynamo-table-extensions.git"
+    "url": "https://github.com/Adslot/dynamo-table-extensions.git"
   },
   "keywords": [
     "dynamo",
@@ -21,13 +26,13 @@
     "Dmitry Shirokov <deadrunk@gmail.com>"
   ],
   "license": "MIT",
-  "devDependencies": {
-    "should": "~2.0.2",
-    "mocha": "~1.13.0",
-    "dynalite": "~0.3.5",
-    "istanbul": "~0.1.44"
-  },
   "dependencies": {
-    "async": "~0.2.9"
+    "async": "^3.2.4"
+  },
+  "devDependencies": {
+    "mocha": "^10.2.0"
+  },
+  "engines": {
+    "node": "^18"
   }
 }
